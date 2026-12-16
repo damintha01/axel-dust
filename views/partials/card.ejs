@@ -1,0 +1,15 @@
+<a href="/products/<%= p.slug %>" class="card reveal" data-cat="<%= p.type === 'dust-collector' ? 'Dust Collectors' : p.category %>" data-name="<%= (p.name + ' ' + (p.series || '') + ' ' + (p.summary || '')).toLowerCase() %>">
+  <div class="card__img <%= p.type === 'dust-collector' ? 'card__img--machine' : '' %>">
+    <img src="<%= p.image %>" alt="<%= p.name %>" loading="lazy">
+    <span class="card__badge"><%= p.type === 'dust-collector' ? 'MAXXCLEAN' : p.category.replace(' Filters', '').replace('Industrial & Commercial', 'Industrial') %></span>
+  </div>
+  <div class="card__body">
+    <% if (p.series) { %><span class="card__tag"><%= p.series %></span><% } %>
+    <h3><%= p.name %></h3>
+    <p><%= p.summary %></p>
+    <div class="card__foot">
+      <span class="card__link">View details</span>
+      <span class="card__arrow"><%- include('icon', { name: 'arrow', cls: 'icon--sm' }) %></span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs"><a href="/">Home</a> <span>/</span> <span>Blog</span></nav>
+    <h1>Blog &amp; Insights</h1>
+    <p>Guides and expert advice on dust collection, air filtration and workplace air quality.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid--3">
+    <% posts.forEach(p => { %>
+      <a href="/blog/<%= p.slug %>" class="card reveal">
+        <div class="card__img"><img src="<%= p.image %>" alt="" loading="lazy"></div>
+        <div class="card__body">
+          <span class="card__tag"><%= new Date(p.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+          <h3><%= p.title %></h3>
+          <p><%= p.excerpt %></p>
+          <span class="card__link">Read article <%- include('partials/icon', { name: 'arrow', cls: 'icon--sm' }) %></span>
+        </div>
+      </a>
+    <% }) %>
+    <% if (!posts.length) { %><p>No articles yet.</p><% } %>
+  </div>
+</section>
+
+<%- include('partials/foot') %>

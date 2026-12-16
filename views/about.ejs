@@ -1,0 +1,64 @@
+<%- include('partials/head') %>
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs"><a href="/">Home</a> <span>/</span> <span>About</span></nav>
+    <h1>Your Trusted Air Solution Provider</h1>
+    <p><%= site.legalName %> – Science of Clean Air. Local assembler of MAXXCLEAN dust extraction systems and Sri Lanka's only in-house air filter fabrication facility.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow">Who we are</span>
+      <h2>Clean air solutions for every industry</h2>
+      <p><%= site.legalName %> understands the unique air quality challenges faced by every industry. With our advanced range of dust collectors, air filters and wet scrubbers, we provide tailored solutions that optimize air quality and enhance operational efficiency by eliminating dust, fumes, odors and mist.</p>
+      <p>Our commitment to delivering innovative and reliable air purification systems makes us your trusted partner in creating a cleaner, healthier and more sustainable manufacturing environment.</p>
+      <a href="<%= site.mainSite %>" target="_blank" rel="noopener" class="btn btn--outline">Visit axelsl.com <%- include('partials/icon', { name: 'arrow' }) %></a>
+    </div>
+    <div class="split__media reveal">
+      <img src="/images/axel-product-line.jpeg" alt="MAXXCLEAN product line" class="rounded shadow">
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container grid grid--2">
+    <div class="vm reveal">
+      <div class="feature__icon"><%- include('partials/icon', { name: 'wind' }) %></div>
+      <h3>Our Vision</h3>
+      <blockquote>“<%= site.vision %>”</blockquote>
+    </div>
+    <div class="vm reveal">
+      <div class="feature__icon"><%- include('partials/icon', { name: 'factory' }) %></div>
+      <h3>Our Mission</h3>
+      <blockquote>“<%= site.mission %>”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="stats stats--flat">
+  <div class="container stats__grid">
+    <% [{ value: 35, suffix: '+', label: 'Projects' }, { value: 150, suffix: '+', label: 'Happy Customers' }, { value: 15, suffix: '', label: 'Team Members' }, { value: 12, suffix: 'K+', label: 'Filters Sold' }].forEach(s => { %>
+      <div class="stat reveal">
+        <div class="stat__num"><span data-count="<%= s.value %>">0</span><%= s.suffix %></div>
+        <div class="stat__label"><%= s.label %></div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="split__media reveal"><img src="/images/projects-collage.png" alt="AXEL projects" class="rounded"></div>
+    <div class="reveal">
+      <span class="eyebrow">Quality &amp; Compliance</span>
+      <h2>Standards we follow</h2>
+      <p>Every system we design and every filter we fabricate follows internationally recognised standards for air quality, workplace safety and dust explosion protection.</p>
+      <img src="/images/standards.png" alt="ASHRAE, NFPA, OSHA, EPA, ISO" class="standards">
+    </div>
+  </div>
+</section>
+
+<%- include('partials/foot') %>

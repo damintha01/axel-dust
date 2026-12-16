@@ -1,0 +1,24 @@
+<%- include('partials/head', { description: post.excerpt }) %>
+
+<section class="page-hero">
+  <div class="container narrow">
+    <nav class="crumbs"><a href="/">Home</a> <span>/</span> <a href="/blog">Blog</a> <span>/</span> <span>Article</span></nav>
+    <h1><%= post.title %></h1>
+  </div>
+</section>
+
+<article class="section">
+  <div class="container narrow prose">
+    <% if (post.image) { %><img src="<%= post.image %>" alt="" class="rounded shadow mb"><% } %>
+    <% post.sections.forEach(s => { %>
+      <% if (s.heading) { %><h2><%= s.heading %></h2><% } %>
+      <% if (s.body) { %><p><%= s.body %></p><% } %>
+      <% if (s.list && s.list.length) { %>
+        <ul class="checklist"><% s.list.forEach(li => { %><li><%- include('partials/icon', { name: 'check' }) %> <%= li %></li><% }) %></ul>
+      <% } %>
+    <% }) %>
+    <div class="note"><%- include('partials/icon', { name: 'support' }) %><p>Not sure which system fits your application? <a href="/contact?product=Dust%20collection%20consultation">Talk to our engineers</a> or call <a href="tel:<%= site.phoneIntl %>"><%= site.phone %></a>.</p></div>
+  </div>
+</article>
+
+<%- include('partials/foot') %>

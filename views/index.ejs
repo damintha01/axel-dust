@@ -1,0 +1,286 @@
+<%- include('partials/head') %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__grid-bg" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <span class="pill-badge"><span class="pill-badge__dot"></span> Sri Lanka's No.1 Air Pollution Control Supplier</span>
+      <h1>Engineering <span class="grad">cleaner air</span> for Sri Lankan industry</h1>
+      <p class="lead">High-performance MAXXCLEAN dust collectors, wet scrubbers and industrial air filters – custom-designed, locally assembled and fully supported.</p>
+      <div class="hero__actions">
+        <a href="/contact?product=Free%20Quote" class="btn btn--primary btn--lg">Get a Free Quote <%- include('partials/icon', { name: 'arrow' }) %></a>
+        <a href="/products" class="btn btn--glass btn--lg">Explore Products</a>
+      </div>
+      <div class="hero__trust">
+        <div class="hero__trust-item"><strong>150+</strong><span>Filters made<br>per day</span></div>
+        <div class="hero__trust-item"><strong>24/7</strong><span>Technical<br>support</span></div>
+        <div class="hero__trust-item"><strong>99.97%</strong><span>HEPA capture<br>at 0.3 µm</span></div>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__frame">
+        <img src="/images/axel-product-line.jpeg" alt="MAXXCLEAN dust collector product line" fetchpriority="high">
+      </div>
+      <div class="hero__float hero__float--a">
+        <span class="hero__float-icon"><%- include('partials/icon', { name: 'shield' }) %></span>
+        <div><strong>In-house fabrication</strong><span>Only facility in Sri Lanka</span></div>
+      </div>
+      <div class="hero__float hero__float--b">
+        <span class="hero__float-icon"><%- include('partials/icon', { name: 'tech' }) %></span>
+        <div><strong>App-controlled</strong><span>Smart pulse-jet cleaning</span></div>
+      </div>
+      <div class="hero__float hero__float--c">
+        <div class="hero__ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" /><circle cx="18" cy="18" r="15.9" class="hero__ring-val" /></svg><b>0.5µm</b></div>
+        <div><strong>Particle capture</strong><span>MAXXCLEAN XM &amp; PT series</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- industries marquee -->
+  <div class="marquee" aria-label="Industries we serve">
+    <div class="marquee__track">
+      <% for (let r = 0; r < 2; r++) { site.industries.forEach(i => { %>
+        <span class="marquee__item"><%- include('partials/icon', { name: i.icon }) %> <%= i.name %></span>
+      <% }) } %>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats__grid">
+      <% site.stats.forEach(s => { %>
+        <div class="stat reveal">
+          <div class="stat__num"><span data-count="<%= s.value %>">0</span><em><%= s.suffix %></em></div>
+          <div class="stat__label"><%= s.label %></div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- FABRICATION -->
+<section class="section">
+  <div class="container split">
+    <div class="split__media reveal">
+      <div class="media-stack">
+        <img src="/images/fabrication.png" alt="AXEL in-house filter fabrication facility" class="media-stack__main">
+        <div class="floating-stat"><strong><span data-count="150">0</span>+</strong><span>filters produced<br>every day</span></div>
+        <div class="media-stack__dots" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Made in Sri Lanka</span>
+      <h2>The only in-house filter fabrication facility in Sri Lanka</h2>
+      <p class="lead-dark">Our fabrication facility produces over 150 filters per day, ensuring rapid turnaround for every order.</p>
+      <p>We keep an extensive inventory of filter materials to meet each customer's unique requirements – guaranteeing both quality and customization. No waiting for imports, no compromises on fit.</p>
+      <div class="icon-list">
+        <div class="icon-list__item"><span><%- include('partials/icon', { name: 'filter' }) %></span><div><strong>Custom sizes &amp; media</strong><p>Made to your exact specification</p></div></div>
+        <div class="icon-list__item"><span><%- include('partials/icon', { name: 'clock' }) %></span><div><strong>Rapid turnaround</strong><p>Produced locally from stock materials</p></div></div>
+        <div class="icon-list__item"><span><%- include('partials/icon', { name: 'parts' }) %></span><div><strong>Any collector brand</strong><p>Replacement bags &amp; cartridges</p></div></div>
+      </div>
+      <a href="/products#filters" class="btn btn--primary">Explore Our Filters <%- include('partials/icon', { name: 'arrow' }) %></a>
+    </div>
+  </div>
+</section>
+
+<!-- DUST COLLECTORS -->
+<section class="section section--tint">
+  <div class="container">
+    <div class="section__head section__head--split reveal">
+      <div>
+        <span class="eyebrow">MAXXCLEAN Product Range</span>
+        <h2>Dust collectors &amp; scrubbers built for your process</h2>
+      </div>
+      <div>
+        <p>From compact portable units to fully automated pulse-jet bag houses – every system can be customized to your requirements.</p>
+        <a href="/products" class="link-arrow">View all products <%- include('partials/icon', { name: 'arrow', cls: 'icon--sm' }) %></a>
+      </div>
+    </div>
+    <div class="grid grid--3">
+      <% collectors.forEach(p => { %><%- include('partials/card', { p }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">How We Work</span>
+      <h2>From site visit to 24/7 support</h2>
+      <p>A single partner for the full lifecycle of your dust extraction system.</p>
+    </div>
+    <div class="process">
+      <% site.process.forEach((s, i) => { %>
+        <div class="process__step reveal">
+          <div class="process__num">0<%= i + 1 %></div>
+          <h3><%= s.title %></h3>
+          <p><%= s.text %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- APP BANNER -->
+<section class="app-banner">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow eyebrow--light">MAXXCLEAN Pulse Tab</span>
+      <h2>Control your dust collector from your phone</h2>
+      <p>Manage pulse-jet collectors with a tap. Simplify your workflow and maximize efficiency like never before.</p>
+      <div class="app-features">
+        <div><span><%- include('partials/icon', { name: 'check' }) %></span> Precise ON / OFF control</div>
+        <div><span><%- include('partials/icon', { name: 'check' }) %></span> High-accuracy pulse adjustment</div>
+        <div><span><%- include('partials/icon', { name: 'check' }) %></span> Real-time temperature monitoring</div>
+        <div><span><%- include('partials/icon', { name: 'check' }) %></span> Performance analysis</div>
+      </div>
+      <a href="/products/pulse-jet-dust-collectors" class="btn btn--white">See the ZM Series <%- include('partials/icon', { name: 'arrow' }) %></a>
+    </div>
+    <div class="app-banner__media reveal">
+      <img src="/images/maxxclean-app.jpg" alt="MAXXCLEAN mobile app" class="app-banner__img">
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<section class="section" id="filters">
+  <div class="container">
+    <div class="section__head section__head--split reveal">
+      <div>
+        <span class="eyebrow">Wide Range of Air Filters</span>
+        <h2>Industrial &amp; commercial air filters</h2>
+      </div>
+      <div>
+        <p>HEPA, dust bag, panel, pocket, V-bank, activated carbon, washable pre-filters and many more – standard or custom-made.</p>
+        <a href="/products#filters" class="link-arrow">Browse all filters <%- include('partials/icon', { name: 'arrow', cls: 'icon--sm' }) %></a>
+      </div>
+    </div>
+    <div class="grid grid--4">
+      <% filters.forEach(p => { %><%- include('partials/card', { p }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section--dark">
+  <div class="hero__grid-bg" aria-hidden="true"></div>
+  <div class="container rel">
+    <div class="section__head reveal">
+      <span class="eyebrow eyebrow--light">Why Choose AXEL</span>
+      <h2>Why industry leaders trust AXEL</h2>
+    </div>
+    <div class="grid grid--3">
+      <% site.whyUs.forEach((w, i) => { %>
+        <div class="feature reveal">
+          <div class="feature__top">
+            <div class="feature__icon"><%- include('partials/icon', { name: w.icon }) %></div>
+            <span class="feature__num">0<%= i + 1 %></span>
+          </div>
+          <h3><%= w.title %></h3>
+          <p><%= w.text %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="section">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Industries We Serve</span>
+      <h2>Solutions for every application</h2>
+      <p>Dust collection systems, scrubbers, electrostatic precipitators, baghouse filters, thermal oxidizers, activated carbon adsorbers, cyclones and mist collectors – helping industries meet environmental regulations.</p>
+    </div>
+    <div class="industries">
+      <% site.industries.forEach(i => { %>
+        <div class="industry reveal">
+          <span class="industry__icon"><%- include('partials/icon', { name: i.icon }) %></span>
+          <h4><%= i.name %></h4>
+          <p><%= i.text %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section section--tint">
+  <div class="container split">
+    <div class="split__media reveal">
+      <img src="/images/projects-collage.png" alt="AXEL dust extraction installation projects" class="rounded shadow">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">On-Going Projects</span>
+      <h2>Proven installations across the island</h2>
+      <p>From tea factories and sawmills to chemical plants and metal workshops, our teams design, fabricate and install complete air pollution control systems – ducting, collectors, scrubbers and stacks.</p>
+      <ul class="checklist">
+        <% site.services.forEach(s => { %><li><%- include('partials/icon', { name: 'check' }) %> <%= s %></li><% }) %>
+      </ul>
+      <a href="/contact?product=Project%20consultation" class="btn btn--primary">Discuss Your Project <%- include('partials/icon', { name: 'arrow' }) %></a>
+    </div>
+  </div>
+</section>
+
+<!-- STANDARDS -->
+<section class="standards-strip">
+  <div class="container standards-strip__inner reveal">
+    <div>
+      <span class="eyebrow">Quality &amp; Compliance</span>
+      <h3>Designed to international standards</h3>
+    </div>
+    <img src="/images/standards.png" alt="Standards we follow: ASHRAE, NFPA, OSHA, EPA, ISO" class="standards">
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section--tint">
+  <div class="container split split--top">
+    <div class="reveal">
+      <span class="eyebrow">Request Info</span>
+      <h2>Tell us about your air quality challenge</h2>
+      <p><%= site.legalName %> understands the unique air quality challenges faced by every industry. With our advanced range of dust collectors, air filters and wet scrubbers, we eliminate dust, fumes, odors and mist – optimizing air quality and operational efficiency.</p>
+      <div class="contact-mini">
+        <a href="tel:<%= site.phoneIntl %>"><span class="feature__icon"><%- include('partials/icon', { name: 'phone' }) %></span><div><small>Call us</small><strong><%= site.phone %></strong></div></a>
+        <a href="mailto:<%= site.email %>"><span class="feature__icon"><%- include('partials/icon', { name: 'mail' }) %></span><div><small>Email us</small><strong><%= site.email %></strong></div></a>
+        <div><span class="feature__icon"><%- include('partials/icon', { name: 'local' }) %></span><div><small>Head office</small><strong>World Trade Center, Colombo 01</strong></div></div>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <h3>Request a free quote</h3>
+      <p class="muted small">Our engineers reply within one business day.</p>
+      <%- include('partials/inquiry-form', { source: 'quote' }) %>
+    </div>
+  </div>
+</section>
+
+<% if (posts.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section__head section__head--split reveal">
+      <div><span class="eyebrow">Insights</span><h2>From our blog</h2></div>
+      <div><a href="/blog" class="link-arrow">All articles <%- include('partials/icon', { name: 'arrow', cls: 'icon--sm' }) %></a></div>
+    </div>
+    <% posts.forEach(p => { %>
+      <a href="/blog/<%= p.slug %>" class="post-feature reveal">
+        <div class="post-feature__img"><img src="<%= p.image %>" alt="" loading="lazy"></div>
+        <div class="post-feature__body">
+          <span class="card__tag">Buyer's Guide</span>
+          <h3><%= p.title %></h3>
+          <p><%= p.excerpt %></p>
+          <span class="link-arrow">Read article <%- include('partials/icon', { name: 'arrow', cls: 'icon--sm' }) %></span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/foot') %>

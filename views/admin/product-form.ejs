@@ -1,0 +1,40 @@
+<%- include('layout-top') %>
+<%
+const join = (arr, a, b) => (arr || []).map(x => `${x[a]} | ${x[b]}`).join('\n');
+%>
+<h1><%= p._id ? 'Edit product' : 'New product' %></h1>
+<% if (error) { %><div class="alert alert--err"><%= error %></div><% } %>
+<form method="post" action="/admin/products" class="form admin-form">
+  <% if (p._id) { %><input type="hidden" name="id" value="<%= p._id %>"><% } %>
+  <div class="form__row">
+    <label>Name *<input name="name" required value="<%= p.name || '' %>"></label>
+    <label>URL slug *<input name="slug" required pattern="[a-z0-9-]+" value="<%= p.slug || '' %>"></label>
+  </div>
+  <div class="form__row">
+    <label>Type
+      <select name="type">
+        <option value="dust-collector" <%= p.type === 'dust-collector' ? 'selected' : '' %>>Dust collector</option>
+        <option value="filter" <%= p.type === 'filter' ? 'selected' : '' %>>Filter</option>
+      </select>
+    </label>
+    <label>Category *<input name="category" required list="cats" value="<%= p.category || '' %>"></label>
+    <datalist id="cats"><option>MAXXCLEAN Dust Collectors</option><option>Pre-Filters</option><option>Industrial &amp; Commercial Filters</option><option>Dust Collector Filters</option></datalist>
+  </div>
+  <div class="form__row">
+    <label>Series<input name="series" value="<%= p.series || '' %>"></label>
+    <label>Tagline<input name="tagline" value="<%= p.tagline || '' %>"></label>
+  </div>
+  <div class="form__row">
+    <label>Image URL (e.g. /images/hepa-filters.jpg)<input name="image" value="<%= p.image || '' %>"></label>
+    <label>Sort order<input name="order" type="number" value="<%= p.order %>"></label>
+  </div>
+  <label class="check"><input type="checkbox" name="featured" <%= p.featured ? 'checked' : '' %>> Featured on home page</label>
+  <label>Summary (card text)<textarea name="summary" rows="2"><%= p.summary || '' %></textarea></label>
+  <label>Description<textarea name="description" rows="5"><%= p.description || '' %></textarea></label>
+  <label>Benefits – one per line: <code>Title | text</code><textarea name="benefits" rows="4"><%= join(p.benefits, 'title', 'text') %></textarea></label>
+  <label>Features – one per line: <code>Title | text</code><textarea name="features" rows="4"><%= join(p.features, 'title', 'text') %></textarea></label>
+  <label>Specs – one per line: <code>Label | value</code><textarea name="specs" rows="3"><%= join(p.specs, 'label', 'value') %></textarea></label>
+  <label>Applications – one per line<textarea name="applications" rows="3"><%= (p.applications || []).join('\n') %></textarea></label>
+  <div class="admin__head"><a href="/admin/products">Cancel</a><button class="btn btn--primary">Save product</button></div>
+</form>
+</div></body></html>

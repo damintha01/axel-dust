@@ -1,0 +1,39 @@
+<%- include('layout-top') %>
+<h1>Inquiries</h1>
+<div class="admin__stats">
+  <a href="/admin" class="<%= !status ? 'on' : '' %>"><strong><%= (c.new || 0) + (c.contacted || 0) + (c.closed || 0) %></strong> All</a>
+  <a href="/admin?status=new" class="<%= status === 'new' ? 'on' : '' %>"><strong><%= c.new || 0 %></strong> New</a>
+  <a href="/admin?status=contacted" class="<%= status === 'contacted' ? 'on' : '' %>"><strong><%= c.contacted || 0 %></strong> Contacted</a>
+  <a href="/admin?status=closed" class="<%= status === 'closed' ? 'on' : '' %>"><strong><%= c.closed || 0 %></strong> Closed</a>
+  <a href="/admin/products"><strong><%= productCount %></strong> Products</a>
+</div>
+
+<% if (!inquiries.length) { %><p class="muted">No inquiries yet.</p><% } %>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th>Date</th><th>Contact</th><th>Product</th><th>Message</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  <% inquiries.forEach(q => { %>
+    <tr class="status-<%= q.status %>">
+      <td class="nowrap"><%= new Date(q.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) %><br><span class="pill"><%= q.source %></span></td>
+      <td><strong><%= q.name %></strong><% if (q.company) { %><br><%= q.company %><% } %><br><a href="mailto:<%= q.email %>"><%= q.email %></a><% if (q.phone) { %><br><a href="tel:<%= q.phone %>"><%= q.phone %></a><% } %></td>
+      <td><%= q.product %></td>
+      <td class="msg"><%= q.message %></td>
+      <td>
+        <form method="post" action="/admin/inquiries/<%= q._id %>/status">
+          <select name="status" onchange="this.form.submit()">
+            <% ['new', 'contacted', 'closed'].forEach(s => { %><option value="<%= s %>" <%= q.status === s ? 'selected' : '' %>><%= s %></option><% }) %>
+          </select>
+        </form>
+      </td>
+      <td>
+        <form method="post" action="/admin/inquiries/<%= q._id %>/delete" onsubmit="return confirm('Delete this inquiry?')">
+          <button class="btn-link danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+</div></body></html>

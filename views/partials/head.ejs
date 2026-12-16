@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | AXEL Industries – AirFilters.lk</title>
+  <meta name="description" content="<%= typeof description !== 'undefined' ? description : 'AXEL Industries – Sri Lanka\'s No.1 supplier of MAXXCLEAN dust collectors, wet scrubbers and industrial & commercial air filters, with in-house filter fabrication.' %>">
+  <link rel="icon" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=7">
+</head>
+<body>
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__info">
+      <a href="tel:<%= site.phoneIntl %>"><%- include('icon', { name: 'phone' }) %> <%= site.phone %></a>
+      <a href="mailto:<%= site.email %>"><%- include('icon', { name: 'mail' }) %> <%= site.email %></a>
+      <span class="hide-sm"><%- include('icon', { name: 'clock' }) %> 24/7 Support</span>
+    </div>
+    <a class="topbar__link hide-sm" href="<%= site.mainSite %>" target="_blank" rel="noopener">Visit axelsl.com →</a>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="/" class="logo" aria-label="AXEL Industries home">
+      <span class="logo__mark">AXEL</span>
+      <span class="logo__sub"><%= site.slogan %></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="/" class="<%= path === '/' ? 'active' : '' %>">Home</a>
+      <div class="nav__dropdown">
+        <a href="/products" class="<%= path.startsWith('/products') ? 'active' : '' %>">Products <%- include('icon', { name: 'chevron', cls: 'icon--sm' }) %></a>
+        <div class="mega">
+          <div class="mega__col">
+            <h6>MAXXCLEAN Dust Collectors</h6>
+            <% menu.filter(m => m.type === 'dust-collector').forEach(m => { %>
+              <a href="/products/<%= m.slug %>"><%= m.name %></a>
+            <% }) %>
+          </div>
+          <% ['Pre-Filters', 'Industrial & Commercial Filters', 'Dust Collector Filters'].forEach(cat => { %>
+          <div class="mega__col">
+            <h6><%= cat %></h6>
+            <% menu.filter(m => m.category === cat).slice(0, 9).forEach(m => { %>
+              <a href="/products/<%= m.slug %>"><%= m.name %></a>
+            <% }) %>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+      <a href="/about" class="<%= path === '/about' ? 'active' : '' %>">About</a>
+      <a href="/blog" class="<%= path.startsWith('/blog') ? 'active' : '' %>">Blog</a>
+      <a href="/contact" class="<%= path === '/contact' ? 'active' : '' %>">Contact</a>
+      <a href="/contact?product=Free%20Quote" class="btn btn--primary nav__cta">Get a Free Quote</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <%- include('icon', { name: 'menu' }) %>
+    </button>
+  </div>
+</header>
+<main>

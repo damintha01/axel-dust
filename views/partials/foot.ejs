@@ -1,0 +1,70 @@
+</main>
+
+<section class="cta-wrap">
+  <div class="container">
+    <div class="cta reveal">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="cta__text">
+        <span class="eyebrow eyebrow--light">Need a solution?</span>
+        <h2>Let's engineer cleaner air for your facility</h2>
+        <p>We are the No.1 air pollution control system supplier in Sri Lanka. Tell us about your application – our engineers will recommend the right system, free of charge.</p>
+      </div>
+      <div class="cta__actions">
+        <a href="/contact?product=Free%20Quote" class="btn btn--white btn--lg">Get a Free Quote <%- include('icon', { name: 'arrow' }) %></a>
+        <a href="tel:<%= site.phoneIntl %>" class="cta__phone">
+          <span class="cta__phone-icon"><%- include('icon', { name: 'phone' }) %></span>
+          <span><small>Call us today</small><strong><%= site.phone %></strong></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a href="/" class="logo logo--light">
+        <span class="logo__mark">AXEL</span>
+        <span class="logo__sub"><%= site.slogan %></span>
+      </a>
+      <p class="footer__about"><%= site.legalName %> – local assembler of MAXXCLEAN dust extraction systems and Sri Lanka's only in-house air filter fabrication facility.</p>
+      <div class="footer__social">
+        <a href="<%= site.social.linkedin %>" target="_blank" rel="noopener" aria-label="LinkedIn"><%- include('icon', { name: 'linkedin' }) %></a>
+        <a href="mailto:<%= site.email %>" aria-label="Email"><%- include('icon', { name: 'mail' }) %></a>
+        <a href="tel:<%= site.phoneIntl %>" aria-label="Phone"><%- include('icon', { name: 'phone' }) %></a>
+      </div>
+    </div>
+    <div>
+      <h5>Dust Collectors</h5>
+      <% menu.filter(m => m.type === 'dust-collector').forEach(m => { %>
+        <a href="/products/<%= m.slug %>"><%= m.name %></a>
+      <% }) %>
+    </div>
+    <div>
+      <h5>Air Filters</h5>
+      <% menu.filter(m => m.type === 'filter').slice(5, 12).forEach(m => { %>
+        <a href="/products/<%= m.slug %>"><%= m.name %></a>
+      <% }) %>
+      <a href="/products#filters" class="footer__more">All filters →</a>
+    </div>
+    <div>
+      <h5>Get in Touch</h5>
+      <ul class="footer__contact">
+        <li><%- include('icon', { name: 'local' }) %><span><strong>Head Office</strong><%= site.headOffice %></span></li>
+        <li><%- include('icon', { name: 'factory' }) %><span><strong>Workshop</strong><%= site.workshop %></span></li>
+        <li><%- include('icon', { name: 'phone' }) %><span><a href="tel:<%= site.phoneIntl %>"><%= site.phone %></a></span></li>
+        <li><%- include('icon', { name: 'mail' }) %><span><a href="mailto:<%= site.email %>"><%= site.email %></a></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© <%= new Date().getFullYear() %> <%= site.legalName %>. All rights reserved.</span>
+    <span class="footer__std">ASHRAE · NFPA · OSHA · EPA · ISO</span>
+  </div>
+</footer>
+
+<a href="tel:<%= site.phoneIntl %>" class="fab" aria-label="Call us"><%- include('icon', { name: 'phone' }) %></a>
+<button class="to-top" id="toTop" aria-label="Back to top"><%- include('icon', { name: 'chevron' }) %></button>
+<script src="/js/main.js?v=5"></script>
+</body>
+</html>

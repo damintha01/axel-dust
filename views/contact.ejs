@@ -1,0 +1,44 @@
+<%- include('partials/head') %>
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs"><a href="/">Home</a> <span>/</span> <span>Contact</span></nav>
+    <h1>Let's talk clean air</h1>
+    <p>Feel free to contact us for any questions – or request a free quote for your dust extraction or filtration project.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--top">
+    <div class="reveal">
+      <div class="contact-cards">
+        <a href="tel:<%= site.phoneIntl %>" class="contact-card">
+          <div class="feature__icon"><%- include('partials/icon', { name: 'phone' }) %></div>
+          <div><h4>Phone</h4><p><%= site.phone %></p></div>
+        </a>
+        <a href="mailto:<%= site.email %>" class="contact-card">
+          <div class="feature__icon"><%- include('partials/icon', { name: 'mail' }) %></div>
+          <div><h4>Email</h4><p><%= site.email %></p></div>
+        </a>
+        <div class="contact-card">
+          <div class="feature__icon"><%- include('partials/icon', { name: 'local' }) %></div>
+          <div><h4>Head Office</h4><p><%= site.headOffice %></p></div>
+        </div>
+        <div class="contact-card">
+          <div class="feature__icon"><%- include('partials/icon', { name: 'factory' }) %></div>
+          <div><h4>Workshop</h4><p><%= site.workshop %></p></div>
+        </div>
+      </div>
+      <div class="map rounded">
+        <iframe title="AXEL workshop location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=<%= encodeURIComponent(site.workshop) %>&output=embed"></iframe>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <h3>Send us a message</h3>
+      <%- include('partials/inquiry-form', { source: 'contact' }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,24 @@
+<form class="form" id="inquiry" method="post" action="/api/inquiry" data-ajax>
+  <% if (typeof sent !== 'undefined' && sent === '1') { %>
+    <div class="alert alert--ok">Thank you! Your message was received. Our team will contact you shortly.</div>
+  <% } else if (typeof sent !== 'undefined' && sent === 'error') { %>
+    <div class="alert alert--err">Please check the form and try again, or call us on <%= site.phone %>.</div>
+  <% } %>
+  <div class="alert" data-status hidden></div>
+  <input type="hidden" name="source" value="<%= typeof source !== 'undefined' ? source : 'contact' %>">
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="form__row">
+    <label>Name *<input name="name" required maxlength="120" autocomplete="name"></label>
+    <label>Email *<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+  </div>
+  <div class="form__row">
+    <label>Phone<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+    <label>Company<input name="company" maxlength="160" autocomplete="organization"></label>
+  </div>
+  <label>Product / Interest
+    <input name="product" maxlength="160" value="<%= typeof product === 'string' ? product : '' %>" placeholder="e.g. Cartridge dust collector, HEPA filters">
+  </label>
+  <label>Message *<textarea name="message" required rows="5" maxlength="4000" placeholder="Tell us about your application, dust type, air volume or filter sizes…"></textarea></label>
+  <button class="btn btn--primary btn--block" type="submit">Send Inquiry <%- include('icon', { name: 'arrow' }) %></button>
+  <p class="form__note">We usually reply within one business day.</p>
+</form>

@@ -1,0 +1,56 @@
+module.exports = {
+  name: 'AXEL Industries',
+  legalName: 'AXEL INDUSTRIES (PVT) LTD',
+  slogan: 'Science of Clean Air',
+  tagline: 'High-Performance Dust Collectors & Air Filters in Sri Lanka',
+  phone: '0113 486 570',
+  phoneIntl: '+94113486570',
+  email: 'sales@axelsl.com',
+  headOffice: 'Level 35, West Tower, World Trade Center, Colombo 01, Sri Lanka',
+  workshop: '186/H, Batahena Road, Kadawatha, Sri Lanka',
+  mainSite: 'https://www.axelsl.com',
+  social: {
+    linkedin: 'https://www.linkedin.com/company/axel-industries-pvt-ltd',
+  },
+  stats: [
+    { value: 35, suffix: '+', label: 'Projects Completed' },
+    { value: 150, suffix: '+', label: 'Happy Customers' },
+    { value: 10, suffix: '+', label: 'Years of Experience' },
+    { value: 12, suffix: 'K+', label: 'Filters Sold' },
+  ],
+  vision:
+    'To be the trusted choice in Sri Lanka for personalized air filtration solutions, ensuring cleanliness and comfort for all industries and individuals.',
+  mission:
+    "Our mission is to revolutionize Sri Lanka's air filtration industry with innovative, customized and standard solutions, ensuring optimal performance and satisfaction. Leveraging engineering expertise, we guide customers to optimal products. Through exceptional service, rapid delivery, and global partnerships, we set new standards for cleaner environments. Embracing cutting-edge technology ensures access to superior air filtration solutions, ensuring confidence in every breath.",
+  whyUs: [
+    { icon: 'design', title: 'Customized Solutions', text: 'Customized design solutions tailored to your specific needs, ensuring optimal performance and efficiency for your dust extraction system.' },
+    { icon: 'support', title: '24/7 Support', text: 'Assistance whenever you need it, keeping your operations running smoothly at all times.' },
+    { icon: 'local', title: 'Local Service', text: 'As the local assembler of MAXXCLEAN dust extraction systems, we provide exceptional service and support for all our products.' },
+    { icon: 'filter', title: 'Customized Air Filters', text: 'Our in-house fabrication facility supplies air filters made to your exact requirements.' },
+    { icon: 'tech', title: 'Advanced Technology', text: 'The MAXXCLEAN advanced cleaning system saves time and money – including mobile app operation for convenient dust management.' },
+    { icon: 'parts', title: 'Parts Availability', text: 'A comprehensive inventory of parts so you can quickly replace any component and keep your system running.' },
+  ],
+  services: [
+    'Comprehensive dust extraction solutions for preventing dust explosions',
+    'Advanced dust extraction system design',
+    'Preventive maintenance for dust collectors',
+    'Custom air filter fabrication – 150+ filters per day',
+  ],
+  industries: [
+    { icon: 'leaf', name: 'Tea Processing', text: 'Bag house systems for fibre and tea dust' },
+    { icon: 'tree', name: 'Woodworking', text: 'Chip and fine dust extraction for mills & furniture' },
+    { icon: 'building', name: 'Cement & Minerals', text: 'Pulse-jet collectors for heavy dust loads' },
+    { icon: 'pill', name: 'Pharmaceutical', text: 'HEPA filtration and clean room solutions' },
+    { icon: 'cog', name: 'Metal Fabrication', text: 'Cartridge collectors & wet scrubbers for fumes and sparks' },
+    { icon: 'cup', name: 'Food & Beverage', text: 'Hygienic powder and odor control' },
+    { icon: 'shirt', name: 'Apparel & Textile', text: 'Lint and fibre capture for factories' },
+    { icon: 'cross', name: 'Hospitals & Labs', text: 'HEPA / ULPA filters for sterile environments' },
+  ],
+  process: [
+    { title: 'Site Assessment', text: 'Our engineers study your dust type, air volume, layout and compliance needs.' },
+    { title: 'Custom Design', text: 'We size and design the right collector, ducting and filter media for your application.' },
+    { title: 'Fabrication', text: 'Systems are assembled locally and filters are made in our own facility.' },
+    { title: 'Installation', text: 'Professional installation and commissioning with minimal disruption to production.' },
+    { title: '24/7 Support', text: 'Preventive maintenance, spare parts and filter replacements whenever you need them.' },
+  ],
+};

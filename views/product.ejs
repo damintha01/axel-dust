@@ -1,0 +1,89 @@
+<%- include('partials/head', { description: product.summary }) %>
+
+<section class="page-hero page-hero--product">
+  <div class="container rel">
+    <nav class="crumbs"><a href="/">Home</a> <span>/</span> <a href="/products">Products</a> <span>/</span> <span><%= product.name %></span></nav>
+  </div>
+  <div class="container product-hero rel">
+    <div class="product-hero__media reveal">
+      <img src="<%= product.image %>" alt="<%= product.name %>">
+    </div>
+    <div class="product-hero__text reveal">
+      <span class="eyebrow eyebrow--light"><%= product.series || product.category %></span>
+      <h1><%= product.name %></h1>
+      <% if (product.tagline) { %><p class="lead"><%= product.tagline %></p><% } %>
+      <p><%= product.summary %></p>
+      <% if (product.specs && product.specs.length) { %>
+        <dl class="specs">
+          <% product.specs.forEach(s => { %><div><dt><%= s.label %></dt><dd><%= s.value %></dd></div><% }) %>
+        </dl>
+      <% } %>
+      <div class="hero__actions">
+        <a href="#inquiry" class="btn btn--primary btn--lg">Request a Quote</a>
+        <a href="tel:<%= site.phoneIntl %>" class="btn btn--glass btn--lg"><%- include('partials/icon', { name: 'phone' }) %> <%= site.phone %></a>
+      </div>
+      <div class="assure">
+        <span><%- include('partials/icon', { name: 'design' }) %> Customizable</span>
+        <span><%- include('partials/icon', { name: 'support' }) %> 24/7 support</span>
+        <span><%- include('partials/icon', { name: 'parts' }) %> Local spare parts</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--top">
+    <div class="prose reveal">
+      <h2>Overview</h2>
+      <p><%= product.description %></p>
+
+      <% if (product.benefits && product.benefits.length) { %>
+        <h3>Benefits</h3>
+        <div class="mini-grid">
+          <% product.benefits.forEach(b => { %>
+            <div class="mini"><h4><%= b.title %></h4><p><%= b.text %></p></div>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <% if (product.features && product.features.length) { %>
+        <h3>Key Features</h3>
+        <ul class="checklist checklist--rich">
+          <% product.features.forEach(f => { %>
+            <li><%- include('partials/icon', { name: 'check' }) %><div><strong><%= f.title %></strong> – <%= f.text %></div></li>
+          <% }) %>
+        </ul>
+      <% } %>
+
+      <% if (product.applications && product.applications.length) { %>
+        <h3>Typical Applications</h3>
+        <div class="chips"><% product.applications.forEach(a => { %><span class="chip"><%= a %></span><% }) %></div>
+      <% } %>
+
+      <div class="note">
+        <%- include('partials/icon', { name: 'design' }) %>
+        <p><% if (product.type === 'dust-collector') { %>Our range of dust collector models is designed to meet various industrial needs. We also offer customization to tailor each system precisely to your requirements.<% } else { %>Need a non-standard size or media? Our in-house fabrication facility produces custom filters to your exact specification.<% } %></p>
+      </div>
+    </div>
+    <aside class="form-card sticky reveal">
+      <h3>Get a quote for this product</h3>
+      <%- include('partials/inquiry-form', { source: 'product', product: product.name }) %>
+    </aside>
+  </div>
+</section>
+
+<% if (related.length) { %>
+<section class="section section--tint">
+  <div class="container">
+    <div class="section__head section__head--left reveal">
+      <span class="eyebrow">You may also need</span>
+      <h2>Related products</h2>
+    </div>
+    <div class="grid grid--4">
+      <% related.forEach(p => { %><%- include('partials/card', { p }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/foot') %>
