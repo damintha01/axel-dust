@@ -8,8 +8,12 @@
   <link rel="icon" href="/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=7">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=8">
+  <% if (path === '/') { %><link rel="preload" as="image" href="/images/axel-product-line.webp" fetchpriority="high"><% } %>
+  <script type="speculationrules">
+  { "prerender": [{ "where": { "and": [ { "href_matches": "/*" }, { "not": { "href_matches": "/admin*" } }, { "not": { "href_matches": "/api/*" } } ] }, "eagerness": "moderate" }] }
+  </script>
 </head>
 <body>
 <div class="topbar">

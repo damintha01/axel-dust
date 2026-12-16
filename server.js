@@ -3,69 +3,79 @@ const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
 const mongoose = require('mongoose');
-const { Product, Inquiry, Post } = require('./models');
+const compression = require('compression');
+const { Product, Inquiry } = require('./models');
 const site = require('./config/site');
+const cache = require('./lib/cache');
 
+const isDev = process.argv.includes('--dev');
 const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+app.set('view cache', !isDev); // compile EJS templates once (dev mode recompiles on each request)
 app.disable('x-powered-by');
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
+app.use(compression());
+
+// Static files: CSS/JS URLs carry ?v=N, so browsers may cache them for a year.
+// Images are cached for 30 days.
+app.use(express.static(path.join(__dirname, 'public'), {
+  setHeaders(res, file) {
+    if (/\.(css|js)$/.test(file)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    else res.setHeader('Cache-Control', 'public, max-age=2592000');
+  },
+}));
 app.use(express.urlencoded({ extended: false, limit: '50kb' }));
 app.use(express.json({ limit: '50kb' }));
 
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
-// Shared locals: site info + nav menu (dust collectors & filter categories)
-app.use(
-  wrap(async (req, res, next) => {
-    res.locals.site = site;
-    res.locals.path = req.path;
-    res.locals.menu = await Product.find({}, 'name slug type category').sort('order').lean();
-    next();
-  })
-);
+// Shared locals: site info + nav menu, served from the in-memory cache
+app.use((req, res, next) => {
+  res.locals.site = site;
+  res.locals.path = req.path;
+  res.locals.menu = cache.state.menu;
+  next();
+});
 
 const groupBy = (items, key) =>
   items.reduce((acc, it) => ((acc[it[key]] = acc[it[key]] || []).push(it), acc), {});
 
-// ---------- Public pages ----------
-app.get('/', wrap(async (req, res) => {
-  const [collectors, filters, posts] = await Promise.all([
-    Product.find({ type: 'dust-collector' }).sort('order').lean(),
-    Product.find({ type: 'filter', featured: true }).sort('order').limit(8).lean(),
-    Post.find({ published: true }).sort('-createdAt').limit(3).lean(),
-  ]);
-  res.render('index', { title: site.tagline, collectors, filters, posts });
-}));
+// ---------- Public pages (no DB round-trips) ----------
+app.get('/', (req, res) => {
+  const { products, posts } = cache.state;
+  res.render('index', {
+    title: site.tagline,
+    collectors: products.filter((p) => p.type === 'dust-collector'),
+    filters: products.filter((p) => p.type === 'filter' && p.featured).slice(0, 8),
+    posts: posts.slice(0, 3),
+  });
+});
 
-app.get('/products', wrap(async (req, res) => {
-  const all = await Product.find().sort('order').lean();
+app.get('/products', (req, res) => {
+  const all = cache.state.products;
   const collectors = all.filter((p) => p.type === 'dust-collector');
   const filterGroups = groupBy(all.filter((p) => p.type === 'filter'), 'category');
   res.render('products', { title: 'Products – Dust Collectors & Air Filters', collectors, filterGroups });
-}));
+});
 
-app.get('/products/:slug', wrap(async (req, res, next) => {
-  const product = await Product.findOne({ slug: req.params.slug }).lean();
+app.get('/products/:slug', (req, res, next) => {
+  const product = cache.state.bySlug.get(req.params.slug);
   if (!product) return next();
-  const related = await Product.find({ category: product.category, slug: { $ne: product.slug } })
-    .sort('order').limit(4).lean();
+  const related = cache.state.products
+    .filter((p) => p.category === product.category && p.slug !== product.slug)
+    .slice(0, 4);
   res.render('product', { title: product.name, product, related, sent: req.query.sent });
-}));
+});
 
 app.get('/about', (req, res) => res.render('about', { title: 'About Us' }));
 
-app.get('/blog', wrap(async (req, res) => {
-  const posts = await Post.find({ published: true }).sort('-createdAt').lean();
-  res.render('blog', { title: 'Blog & Insights', posts });
-}));
+app.get('/blog', (req, res) => res.render('blog', { title: 'Blog & Insights', posts: cache.state.posts }));
 
-app.get('/blog/:slug', wrap(async (req, res, next) => {
-  const post = await Post.findOne({ slug: req.params.slug, published: true }).lean();
+app.get('/blog/:slug', (req, res, next) => {
+  const post = cache.state.posts.find((p) => p.slug === req.params.slug);
   if (!post) return next();
   res.render('post', { title: post.title, post });
-}));
+});
 
 app.get('/contact', (req, res) =>
   res.render('contact', { title: 'Contact Us', sent: req.query.sent, product: req.query.product || '' })
@@ -171,6 +181,7 @@ app.post('/admin/products', wrap(async (req, res) => {
   try {
     if (req.body.id) await Product.updateOne({ _id: req.body.id }, data, { runValidators: true });
     else await Product.create(data);
+    await cache.refresh(); // show the change on the public site immediately
     res.redirect('/admin/products');
   } catch (e) {
     res.status(400).render('admin/product-form', { title: 'Product', p: { ...data, _id: req.body.id }, error: e.message });
@@ -178,6 +189,7 @@ app.post('/admin/products', wrap(async (req, res) => {
 }));
 app.post('/admin/products/:id/delete', wrap(async (req, res) => {
   await Product.deleteOne({ _id: req.params.id });
+  await cache.refresh();
   res.redirect('/admin/products');
 }));
 
@@ -191,7 +203,11 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 3000;
 mongoose
   .connect(process.env.MONGODB_URI)
-  .then(() => app.listen(PORT, () => console.log(`AXEL site running on http://localhost:${PORT}`)))
+  .then(() => cache.refresh())
+  .then(() => {
+    cache.startAutoRefresh();
+    app.listen(PORT, () => console.log(`AXEL site running on http://localhost:${PORT}${isDev ? ' (dev)' : ''}`));
+  })
   .catch((e) => {
     console.error('MongoDB connection failed:', e.message);
     process.exit(1);

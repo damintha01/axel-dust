@@ -34,4 +34,16 @@ npm start                # http://localhost:4000
 
 ## Images
 
-Images are in `public/images/`. To add a product image, put the file in that folder and enter `/images/<file>` in the admin product form.
+Images are in `public/images/`. To add a new image:
+
+1. Put the JPG or PNG file in that folder.
+2. Run `npm run images`. This creates a smaller `.webp` copy of every image.
+3. Use the WebP path in the admin product form, for example `/images/my-filter.webp`.
+
+## Performance
+
+- **Memory cache:** products and posts are kept in memory ([lib/cache.js](lib/cache.js)), so public pages never wait on MongoDB. The cache reloads when a product is saved or deleted in the admin, and every 10 minutes. If you edit the database directly, restart the server to see the change straight away.
+- **Compression:** HTML and CSS are gzip-compressed.
+- **Browser caching:** CSS and JS are cached for one year, which is safe because each file's URL carries `?v=N`. When you change a CSS or JS file, raise that number in `views/partials/head.ejs` and `views/partials/foot.ejs`. Images are cached for 30 days.
+- **Instant navigation:** Chrome and Edge prerender a page when the visitor hovers over its link. Other browsers prefetch it instead.
+- **Template cache:** `npm start` compiles each template once. `npm run dev` recompiles on every request, so template edits show up without a restart.

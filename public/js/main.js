@@ -106,6 +106,24 @@
     search.addEventListener('input', apply);
   }
 
+  // Instant navigation fallback for browsers without Speculation Rules (Firefox, Safari):
+  // prefetch an internal page when the visitor hovers or touches its link.
+  if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) {
+    const done = new Set([location.pathname]);
+    const prefetch = (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="/"]');
+      if (!a || a.target === '_blank') return;
+      const url = new URL(a.href, location.href);
+      if (done.has(url.pathname) || /^\/(admin|api)/.test(url.pathname)) return;
+      done.add(url.pathname);
+      const l = document.createElement('link');
+      l.rel = 'prefetch'; l.href = url.pathname + url.search;
+      document.head.appendChild(l);
+    };
+    document.addEventListener('mouseover', prefetch, { passive: true });
+    document.addEventListener('touchstart', prefetch, { passive: true });
+  }
+
   // AJAX inquiry forms (falls back to normal POST without JS)
   document.querySelectorAll('form[data-ajax]').forEach((form) => {
     form.addEventListener('submit', async (e) => {
